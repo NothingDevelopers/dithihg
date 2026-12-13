@@ -62,6 +62,12 @@
 (Sẽ update giống cái trên)
 # API Key
 * [**Gemini (Google Cloud API) for QuizSolver v2** ](https://notepad.vn/)
+# Popup windows
+* [**Tools**](https://chromewebstore.google.com/detail/open-in-popup-window/gmnkpkmmkhbgnljljcchnakehlkihhie)
+* Tắt 3 dòng sau
+  - Close popup when normal window is focused
+  - Close popup window with an Escape key
+  - Open popup in main window when maximized
 
 # Webmail
 * [Web 1](https://tmailor.com/vi/)
