@@ -387,3 +387,7 @@ window.addEventListener("keydown", (event) => {
         window.toggleK12Panel?.();
     }
 }, true);
+['keydown', 'keyup', 'keypress'].forEach(event => {
+    window.addEventListener(event, e => e.stopImmediatePropagation(), true);
+    document.addEventListener(event, e => e.stopImmediatePropagation(), true);
+});
