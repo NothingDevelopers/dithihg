@@ -69,8 +69,12 @@
   - Close popup window with an Escape key
   - Open popup in main window when maximized
 # Fiddler Classic
-- Regex ```regex:^https?://static\.k12online\.vn/publish/js/modules/LMS\.Learning\.Courseware\.Exam\.js(\?.*)?$```
-- Test link ```https://static.k12online.vn/publish/js/modules/LMS.Learning.Courseware.Exam.js?46672```
+- Regex ```text
+  regex:^https?://static\.k12online\.vn/publish/js/modules/LMS\.Learning\.Courseware\.Exam\.js(\?.*)?$
+  ```
+- Test link ```text
+  https://static.k12online.vn/publish/js/modules/LMS.Learning.Courseware.Exam.js?46672
+  ```
 
 # Webmail
 * [Web 1](https://tmailor.com/vi/)
