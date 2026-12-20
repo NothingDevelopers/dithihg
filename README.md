@@ -69,6 +69,7 @@
   - Close popup window with an Escape key
   - Open popup in main window when maximized
 # Fiddler Classic
+## 1. Cấu hình Override JS
 - Regex:
   ```text
   regex:^https?://static\.k12online\.vn/publish/js/modules/LMS\.Learning\.Courseware\.Exam\.js(\?.*)?$
@@ -77,6 +78,20 @@
   ```text
   https://static.k12online.vn/publish/js/modules/LMS.Learning.Courseware.Exam.js?46672
   ```
+  
+## 2. Các bước thao tác nhanh
+1. **Bật giải mã HTTPS:**
+   - Vào **Tools** -> **Options** -> tab **HTTPS**.
+   - Tích chọn **Capture HTTPS CONNECTs** và **Decrypt HTTPS traffic** -> nhấn **OK** (đồng ý cài đặt chứng chỉ gốc nếu được hỏi).
+2. **Tạo Rule AutoResponder:**
+   - Chuyển sang tab **AutoResponder** (khung bên phải).
+   - Tích chọn **Enable rules** và **Unmatched requests passthrough**.
+   - Nhấn **Add Rule** -> dán chuỗi **Regex** vào ô trên cùng (`If request matches...`).
+   - Tại ô thứ hai (`Then respond with...`), chọn **Find a file...** và trỏ tới file `.js` đã chỉnh sửa trên máy -> nhấn **Save**.
+3. **Nạp lại trên Chrome:**
+   - Đảm bảo góc dưới bên trái Fiddler đang hiện chữ **Capturing** (hoặc nhấn `F12` để bật).
+   - Mở Chrome, bật DevTools (`F12`) -> tab **Network** -> tích **Disable cache**.
+   - Nhấn `Ctrl + Shift + R` (Hard Reload) để tải lại trang và áp dụng file mới.
 
 # Webmail
 * [Web 1](https://tmailor.com/vi/)
