@@ -397,7 +397,7 @@ list.querySelectorAll('img:not([src*="latex.php"])').forEach((img) => {
         panel.querySelector("#k12-json").onclick = () => copyText(JSON.stringify(results, null, 2));
         panel.querySelector("#k12-json2").onclick = () => {
             try {
-                copyText(JSON.stringify(results_unsupported, null, 2));
+                copyText(JSON.stringify(results_unsupported));
             } catch (e) {
                 copyText(String(e));
             }
