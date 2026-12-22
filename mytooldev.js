@@ -1,5 +1,6 @@
 (() => {
     const STORAGE_KEY = "K12_ANSWERS_CACHE_V1";
+    const results_unsupported = {};
 
     function extractItems(source) {
         const regex = /\bitems\s*:\s*\[/g;
@@ -56,6 +57,9 @@
     function extractAll() {
         const results = [];
         const seen = new Set();
+        for (const k of Object.keys(results_unsupported)) {
+            delete results_unsupported[k];
+        }
 
         const addQuestion = (q) => {
             const id = q._id || q.id || JSON.stringify(q);
@@ -97,6 +101,14 @@
                 let answer = parts.filter(v => v !== undefined && v !== null).join("");
                 if (!answer) answer = q.answerText || "";
                 results.push({ type: "Trả lời ngắn", question, answers: [{ content: htmlContent(answer) }] });
+            } else {
+                results_unsupported = results_unsupported || {};
+                (results_unsupported[type || "unknown"] = results_unsupported[type || "unknown"] || []).push(q);
+
+                console.group(`[K12][${type || "unknown"}] ${q._id || q.id || ""}`);
+                console.dir(q);
+                console.log(JSON.stringify(q, null, 2));
+                console.groupEnd();
             }
         };
 
@@ -251,6 +263,24 @@ panel.addEventListener("pointercancel", endDrag);
 
         syncHandle();
     }
+    
+function ensureK12ImageStyle() {
+    if (document.getElementById("k12-panel-img-style")) return;
+    const style = document.createElement("style");
+    style.id = "k12-panel-img-style";
+    style.textContent = `
+        #k12-answer-panel img:not([src*="latex.php"]) {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 55vh;
+            object-fit: contain;
+            margin: 6px 0;
+        }
+    `;
+    document.head.appendChild(style);
+}
 
     function createOrRenderPanel(forceRescan = false) {
         let results = window.K12Answers;
@@ -270,9 +300,14 @@ panel.addEventListener("pointercancel", endDrag);
         if (!panel) {
             panel = document.createElement("div");
             panel.id = "k12-answer-panel";
+            const panelWidth = Math.min(320, window.innerWidth - 24);
+            const panelHeight = Math.min(260, Math.round(window.innerHeight * 0.36));
+            const initLeft = Math.max(12, Math.round((window.innerWidth - panelWidth) / 2));
+            const initTop = Math.max(12, window.innerHeight - panelHeight - 18);
             panel.style.cssText = `
-                position:fixed;z-index:999999;top:70px;right:12px;width:340px;
-                max-width:calc(100vw - 24px);max-height:65vh;overflow:auto;
+                position:fixed;z-index:999999;
+                left:${initLeft}px;top:${initTop}px;right:12px;width:340px;
+                max-width:calc(100vw - 24px);max-height:25vh;overflow:auto;
                 background:#fff;color:#222;padding:10px;border:1px solid #ddd;
                 border-radius:8px;box-shadow:0 3px 15px #0003;font:12px Arial,sans-serif;
             `;
@@ -302,6 +337,7 @@ panel.addEventListener("pointercancel", endDrag);
                 <div style="display:flex;gap:5px;margin-top:10px">
                     <button id="k12-copy">Copy đáp án</button>
                     <button id="k12-json">Copy JSON</button>
+                    <button id="k12-json2">Copy JSON dạng chưa hỗ trợ</button>
                 </div>
             </div>
         `;
@@ -342,7 +378,13 @@ panel.addEventListener("pointercancel", endDrag);
             });
             list.appendChild(item);
         });
-
+ensureK12ImageStyle();
+list.querySelectorAll('img:not([src*="latex.php"])').forEach((img) => {
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+    img.style.removeProperty("width");
+    img.style.removeProperty("height");
+});
         panel.querySelector("#k12-copy").onclick = () => {
             const text = results.map((q, i) => {
                 const answer = (q.answers || []).map(a => {
@@ -355,18 +397,23 @@ panel.addEventListener("pointercancel", endDrag);
             copyText(text);
         };
         panel.querySelector("#k12-json").onclick = () => copyText(JSON.stringify(results, null, 2));
-
+        panel.querySelector("#k12-json2").onclick = () => {
+            try {
+                copyText(JSON.stringify(results_unsupported, null, 2));
+            } catch (e) {
+                copyText(String(e));
+            }
+        };
         enableDragAndResize(panel);
     }
 
     window.toggleK12Panel = () => {
         const panel = document.getElementById("k12-answer-panel");
         if (!panel) return createOrRenderPanel(true);
-        panel.style.display = panel.style.display === "none" ? "block" : "none";
+        const willShow = panel.style.display === "none";
+        panel.style.display = willShow ? "block" : "none";
         panel._k12SyncHandle?.();
     };
-
-    createOrRenderPanel(true);
 
     if (window.k12ShortcutHandler) {
         document.removeEventListener("keydown", window.k12ShortcutHandler, true);
@@ -380,14 +427,3 @@ panel.addEventListener("pointercancel", endDrag);
     };
     document.addEventListener("keydown", window.k12ShortcutHandler, true);
 })();
-window.addEventListener("keydown", (event) => {
-    if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === "KeyQ") {
-        event.preventDefault();
-        event.stopPropagation();
-        window.toggleK12Panel?.();
-    }
-}, true);
-['keydown', 'keyup', 'keypress'].forEach(event => {
-    window.addEventListener(event, e => e.stopImmediatePropagation(), true);
-    document.addEventListener(event, e => e.stopImmediatePropagation(), true);
-});
