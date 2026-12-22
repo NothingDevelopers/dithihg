@@ -1,6 +1,6 @@
 (() => {
     const STORAGE_KEY = "K12_ANSWERS_CACHE_V1";
-    const results_unsupported = {};
+    let results_unsupported = {};
 
     function extractItems(source) {
         const regex = /\bitems\s*:\s*\[/g;
@@ -57,9 +57,7 @@
     function extractAll() {
         const results = [];
         const seen = new Set();
-        for (const k of Object.keys(results_unsupported)) {
-            delete results_unsupported[k];
-        }
+        results_unsupported = {};
 
         const addQuestion = (q) => {
             const id = q._id || q.id || JSON.stringify(q);
@@ -102,10 +100,10 @@
                 if (!answer) answer = q.answerText || "";
                 results.push({ type: "Trả lời ngắn", question, answers: [{ content: htmlContent(answer) }] });
             } else {
-                results_unsupported = results_unsupported || {};
-                (results_unsupported[type || "unknown"] = results_unsupported[type || "unknown"] || []).push(q);
+                const key = type || "unknown";
+                (results_unsupported[key] ??= []).push(q);
 
-                console.group(`[K12][${type || "unknown"}] ${q._id || q.id || ""}`);
+                console.group(`[K12][${key}] ${q._id || q.id || ""}`);
                 console.dir(q);
                 console.log(JSON.stringify(q, null, 2));
                 console.groupEnd();
