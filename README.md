@@ -96,3 +96,6 @@
 # Webmail
 * [Web 1](https://tmailor.com/vi/)
 * [Web 2](https://tempmail.ee/vi/temporary-email-for-chatgpt)
+
+# SHDC
+* [https://docs.google.com/document/d/1okhw1FKuvWTvZhH7bid1_SGOeg9ecJaX/edit?usp=drive_link&ouid=112444803904865518355&rtpof=true&sd=true](https://docs.google.com/document/d/1okhw1FKuvWTvZhH7bid1_SGOeg9ecJaX/edit?usp=drive_link&ouid=112444803904865518355&rtpof=true&sd=true)
