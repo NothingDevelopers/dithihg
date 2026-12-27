@@ -97,3 +97,5 @@
 * [Web 1](https://tmailor.com/vi/)
 * [Web 2](https://tempmail.ee/vi/temporary-email-for-chatgpt)
 
+# LSDC
+* [https://drive.google.com/drive/folders/1jeuGOOSDemkiD0QA6CokTxQupVfa60n_?usp=sharing](https://drive.google.com/drive/folders/1jeuGOOSDemkiD0QA6CokTxQupVfa60n_?usp=sharing)
